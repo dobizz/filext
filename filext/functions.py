@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Union
 
 from filext.classifiers import (
@@ -15,15 +16,15 @@ from filext.classifiers import (
     is_xls,
     is_xlsx,
 )
-from filext.utils import lookup_file_type
+from filext.utils import get_bytes, lookup_file_type
 
 
-def whatfile(file: Union[str, bytes]) -> Union[str, None]:
+def whatfile(file: Union[str, bytes, Path]) -> Union[str, None]:
     """
     Identifies the file type by calling each classifier
 
     Args:
-        file (Union[str, bytes]): path to file or bytes of file
+        file (Union[str, bytes, Path]): path to file or bytes of file
 
     Returns:
         str: found file type or None
@@ -32,18 +33,19 @@ def whatfile(file: Union[str, bytes]) -> Union[str, None]:
         whatdoc,
         whatimage,
     )
+    data = get_bytes(file)
     for classifier in classifiers:
-        result = classifier(file)
+        result = classifier(data)
         if result:
             return result
 
 
-def whatdoc(file: Union[str, bytes]) -> Union[str, None]:
+def whatdoc(file: Union[str, bytes, Path]) -> Union[str, None]:
     """
     Identifies the file type by calling each document classifier
 
     Args:
-        file (Union[str, bytes]): path to file or bytes of file
+        file (Union[str, bytes, Path]): path to file or bytes of file
 
     Returns:
         Union[str,None]: found file type or None
@@ -60,12 +62,12 @@ def whatdoc(file: Union[str, bytes]) -> Union[str, None]:
     return lookup_file_type(file, file_types)
 
 
-def whatimage(file: Union[str, bytes]) -> Union[str, None]:
+def whatimage(file: Union[str, bytes, Path]) -> Union[str, None]:
     """
     Identifies the file type by calling each image classifier
 
     Args:
-        file (Union[str, bytes]): path to file or bytes of file
+        file (Union[str, bytes, Path]): path to file or bytes of file
 
     Returns:
         Union[str,None]: found file type or None
