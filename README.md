@@ -3,7 +3,14 @@ Python library to identify file type based on its file signature
 
 ### Installation
 ```
-pip install filext
+uv add filext
+```
+
+### Development
+
+```sh
+uv sync
+uv run pytest
 ```
 
 ### Usage
