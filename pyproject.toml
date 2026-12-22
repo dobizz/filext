@@ -7,7 +7,7 @@ name = "filext"
 version = "0.2.2"
 description = "Python library to identify file type based on its file signature"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.9"
 license = "MIT"
 authors = [{name = "Ronnie Villanueva", email = "ronnie.code@outlook.com"}]
 classifiers = [
