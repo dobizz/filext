@@ -8,11 +8,10 @@ version = "0.2.2"
 description = "Python library to identify file type based on its file signature"
 readme = "README.md"
 requires-python = ">=3.8"
-license = {text = "MIT"}
+license = "MIT"
 authors = [{name = "Ronnie Villanueva", email = "ronnie.code@outlook.com"}]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]
 
@@ -21,3 +20,6 @@ dev = ["commitizen", "coverage", "pre-commit", "pytest", "ruff"]
 
 [tool.ruff]
 line-length = 88
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
