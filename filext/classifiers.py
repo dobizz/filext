@@ -5,9 +5,9 @@ from filext.utils import get_bytes, validate_header, validate_trailer
 
 def is_microsoft_openxml(file: Union[str, bytes]) -> bool:
     data = get_bytes(file)
-    header = b"\x50\x4B\x03\x04\x14\x00\x06\x00"
+    header = b"\x50\x4b\x03\x04\x14\x00\x06\x00"
     header_offset = 0
-    trailer = b"\x50\x4B\x05\x06"
+    trailer = b"\x50\x4b\x05\x06"
     trailer_offset = 18
 
     return validate_header(data, header, header_offset) and validate_trailer(
@@ -17,7 +17,7 @@ def is_microsoft_openxml(file: Union[str, bytes]) -> bool:
 
 def is_compound_file_binary_format(file: Union[str, bytes]) -> bool:
     data = get_bytes(file)
-    header = b"\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1"
+    header = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
     header_offset = 0
 
     return validate_header(data, header, header_offset)
@@ -25,7 +25,7 @@ def is_compound_file_binary_format(file: Union[str, bytes]) -> bool:
 
 def is_doc(file: Union[str, bytes]) -> bool:
     data = get_bytes(file)
-    header = b"\xEC\xA5\xC1\x00"
+    header = b"\xec\xa5\xc1\x00"
     header_offset = 512
     return is_compound_file_binary_format(data) and validate_header(
         data, header, header_offset
@@ -39,8 +39,8 @@ def is_docx(file: Union[str, bytes]) -> bool:
 
 def is_xls(file: Union[str, bytes]) -> bool:
     data = get_bytes(file)
-    header1 = b"\xFD\xFF\xFF\xFFnn\x00"
-    header2 = b"\xFD\xFF\xFF\xFFnn\x02"
+    header1 = b"\xfd\xff\xff\xffnn\x00"
+    header2 = b"\xfd\xff\xff\xffnn\x02"
     header3 = b"\x09\x08\x10\x00\x00\x06\x05\x00"
     header_offset = 512
     return is_compound_file_binary_format(data) and any(
@@ -59,12 +59,12 @@ def is_xlsx(file: Union[str, bytes]) -> bool:
 
 def is_ppt(file: Union[str, bytes]) -> bool:
     data = get_bytes(file)
-    header1 = b"\xA0\x46\x1D\xF0"
-    header2 = b"\x00\x6E\x1E\xF0"
-    header3 = b"\x0F\x00\xE8\x03"
-    header4 = b"\xFD\xFF\xFF\xFFnnnn\x00\x00"
-    file_signature1 = b"\x50\x00\x6F\x00\x77\x00\x65\x00\x72\x00\x50\x00\x6F\x00\x69\x00\x6E\x00\x74\x00\x20\x00\x44\x00\x6F\x00\x63\x00\x75\x00\x6D\x00\x65\x00\x6E\x00\x74\x00"
-    file_signature2 = b"\x5F\xC0\x91\xE3"
+    header1 = b"\xa0\x46\x1d\xf0"
+    header2 = b"\x00\x6e\x1e\xf0"
+    header3 = b"\x0f\x00\xe8\x03"
+    header4 = b"\xfd\xff\xff\xffnnnn\x00\x00"
+    file_signature1 = b"\x50\x00\x6f\x00\x77\x00\x65\x00\x72\x00\x50\x00\x6f\x00\x69\x00\x6e\x00\x74\x00\x20\x00\x44\x00\x6f\x00\x63\x00\x75\x00\x6d\x00\x65\x00\x6e\x00\x74\x00"
+    file_signature2 = b"\x5f\xc0\x91\xe3"
     header_offset = 512
     return is_compound_file_binary_format(data) and any(
         (
@@ -90,15 +90,15 @@ def is_pdf(file: Union[str, bytes]) -> bool:
 
 def is_png(file: Union[str, bytes]) -> bool:
     data = get_bytes(file)
-    header = b"\x89\x50\x4E\x47\x0D\x0A\x1A\x0A"
-    trailer = b"\x49\x45\x4E\x44\xAE\x42\x60\x82"
+    header = b"\x89\x50\x4e\x47\x0d\x0a\x1a\x0a"
+    trailer = b"\x49\x45\x4e\x44\xae\x42\x60\x82"
     return validate_header(data, header) and validate_trailer(data, trailer)
 
 
 def is_jpg(file: Union[str, bytes]) -> bool:
     data = get_bytes(file)
-    header = b"\xFF\xD8\xFF"
-    trailer = b"\xFF\xD9"
+    header = b"\xff\xd8\xff"
+    trailer = b"\xff\xd9"
     return validate_header(data, header) and validate_trailer(data, trailer)
 
 
@@ -111,13 +111,13 @@ def is_gif(file: Union[str, bytes]) -> bool:
 
 def is_bmp(file: Union[str, bytes]) -> bool:
     data = get_bytes(file)
-    header = b"\x42\x4D"
+    header = b"\x42\x4d"
     return validate_header(data, header)
 
 
 def is_tif(file: Union[str, bytes]) -> bool:
     data = get_bytes(file)
-    header = b"\x49\x49\x2A\x00"
+    header = b"\x49\x49\x2a\x00"
     return validate_header(data, header)
 
 

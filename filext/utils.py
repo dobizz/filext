@@ -1,4 +1,3 @@
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Callable, Dict, Union
 
@@ -60,24 +59,15 @@ def validate_trailer(data: bytes, trailer: bytes, offset: int = 0) -> bool:
 
 
 def lookup_file_type(
-    file: Union[str, bytes], file_types: Dict[str, Callable]
+    file: Union[str, bytes, Path], file_types: Dict[str, Callable]
 ) -> Union[str, None]:
-    """
-    Does a parallel search from the given file types and returns the found file type.
+    """Return the first matching type in the mapping's insertion order.
 
-    Args:
-        file (Union[str, bytes]): path to file or bytes of file
-        file_types (Dict[str, Callable]): dictionary of file types with the file type as the key and the classifier function as the value
-
-    Returns:
-        Union[str,None]: found file type or None
+    The input is loaded once before checking classifiers. Ordered checks avoid
+    thread-pool overhead and make ambiguous matches deterministic.
     """
-    with ThreadPoolExecutor() as executor:
-        futures = {
-            executor.submit(checker, file): file_type
-            for file_type, checker in file_types.items()
-        }
-        for future in as_completed(futures):
-            result = futures[future]
-            if future.result():
-                return result
+    data = get_bytes(file)
+    for file_type, checker in file_types.items():
+        if checker(data):
+            return file_type
+    return None
