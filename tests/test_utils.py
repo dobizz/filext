@@ -22,6 +22,7 @@ def test_lookup_file_type_returns_first_match_and_reads_once(monkeypatch):
 
     reads = []
     checked = []
+    second_calls = []
 
     def fake_get_bytes(file):
         reads.append(file)
@@ -31,18 +32,16 @@ def test_lookup_file_type_returns_first_match_and_reads_once(monkeypatch):
         checked.append(data)
         return True
 
-    def should_not_run(data):
-        pytest.fail("lookup should stop after the first match")
-
     monkeypatch.setattr(utils, "get_bytes", fake_get_bytes)
 
     result = utils.lookup_file_type(
-        "sample", {"first": match, "second": should_not_run}
+        "sample", {"first": match, "second": lambda data: second_calls.append(data)}
     )
 
     assert result == "first"
     assert reads == ["sample"]
     assert checked == [b"content"]
+    assert second_calls == []
 
 
 @pytest.mark.parametrize(
